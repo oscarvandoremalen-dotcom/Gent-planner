@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>’t Plannerke — een dag in Gent voor twee</title>
+<meta name="description" content="Plan zonder keuzestress een leuke dag of avond in Gent: gefilterde tips, realistische looproutes en een dagplan op maat voor twee.">
+<meta name="theme-color" content="#0E6E66">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="’t Plannerke"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --steen:#EDEEE9;        /* kalksteen-grijs, Gentse gevels */
+  --kaart:#FFFFFF;
+  --lijn:#D7D8CF;
+  --ink:#22303A;          /* leisteen van de torens */
+  --ink-zacht:#5A6772;
+  --leie:#0E6E66;         /* het groen van de Leie */
+  --leie-diep:#0A4B46;
+  --leie-licht:#E1EEEC;
+  --neuzeke:#8F3B5C;      /* cuberdon: avond & feest */
+  --neuzeke-licht:#F3E4EB;
+  --amber:#8A5B14;
+  --amber-licht:#F4E9D4;
+  --focus:#0E6E66;
+  --r:14px;
+  --schaduw:0 1px 2px rgba(34,48,58,.07),0 6px 18px rgba(34,48,58,.06);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Spline Sans Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--steen);color:var(--ink);
+  font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-bottom:88px;
+}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+a{color:var(--leie-diep)}
+button{font-family:var(--body)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- kop ---------- */
+header.site{padding:20px 0 10px;position:relative}
+.torens{display:block;width:132px;height:44px;color:var(--ink);opacity:.9}
+.wordmark{font-family:var(--display);font-weight:650;font-size:clamp(30px,8vw,40px);letter-spacing:-.01em;margin:6px 0 2px}
+.wordmark .leie-t{color:var(--leie)}
+.sub{color:var(--ink-zacht);margin:0;font-size:15px}
+
+/* ---------- feestenbanner ---------- */
+.banner{
+  margin:14px 0 0;padding:12px 14px;border-radius:var(--r);
+  background:linear-gradient(100deg,var(--neuzeke) 0%,#6E2C48 100%);
+  color:#fff;box-shadow:var(--schaduw);
+}
+.banner strong{font-family:var(--display);font-weight:650;font-size:17px}
+.banner p{margin:4px 0 0;font-size:14px;color:#F5DEE9}
+.banner a{color:#fff}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;
+  padding:2px 8px;border-radius:99px;vertical-align:2px}
+.badge.ok{background:var(--leie-licht);color:var(--leie-diep)}
+.badge.let{background:var(--amber-licht);color:var(--amber)}
+.banner .badge.ok{background:rgba(255,255,255,.18);color:#fff}
+
+/* ---------- tabs ---------- */
+nav.tabs{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border-top:1px solid var(--lijn);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  display:flex;gap:6px;justify-content:center;
+}
+nav.tabs button{
+  flex:1;max-width:190px;border:0;background:none;color:var(--ink-zacht);
+  font-size:14px;font-weight:600;padding:10px 4px;border-radius:10px;cursor:pointer;
+}
+nav.tabs button[aria-selected="true"]{background:var(--leie-licht);color:var(--leie-diep)}
+
+/* ---------- voorkeuren ---------- */
+.paneel{display:none}
+.paneel.actief{display:block}
+fieldset.vraag{border:0;margin:0;padding:14px 0 2px}
+fieldset.vraag legend{
+  font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-zacht);padding:0 0 8px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1.5px solid var(--lijn);background:var(--kaart);color:var(--ink);
+  border-radius:99px;padding:8px 14px;font-size:14.5px;font-weight:500;cursor:pointer;
+}
+.chip[aria-pressed="true"]{border-color:var(--leie);background:var(--leie);color:#fff}
+select.chip{appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2322303A' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.maakplan{
+  margin:18px 0 6px;width:100%;border:0;cursor:pointer;
+  background:var(--leie);color:#fff;font-size:17px;font-weight:600;
+  padding:14px;border-radius:var(--r);box-shadow:var(--schaduw);
+}
+.maakplan:active{background:var(--leie-diep)}
+
+/* ---------- daglijn (signatuur) ---------- */
+.daglijn{margin-top:10px;position:relative}
+.daglijn::before{
+  content:"";position:absolute;left:13px;top:8px;bottom:8px;width:14px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='56' viewBox='0 0 14 56'%3E%3Cpath d='M7 0 C 12 9, 2 19, 7 28 C 12 37, 2 47, 7 56' fill='none' stroke='%230E6E66' stroke-width='2.5' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat:repeat-y;background-position:center top;
+}
+.halte{position:relative;padding:0 0 6px 44px}
+.halte .bol{
+  position:absolute;left:9px;top:22px;width:22px;height:22px;border-radius:50%;
+  background:var(--kaart);border:3px solid var(--leie);z-index:1;
+}
+.halte.avond .bol{border-color:var(--neuzeke)}
+.loopje{
+  position:relative;padding:4px 0 10px 44px;color:var(--ink-zacht);
+  font-size:13.5px;font-family:var(--mono);
+}
+.stopkaart{
+  background:var(--kaart);border:1px solid var(--lijn);border-radius:var(--r);
+  box-shadow:var(--schaduw);padding:12px 14px;
+}
+.stopkaart .tijd{
+  font-family:var(--mono);font-size:13px;color:var(--leie-diep);
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+}
+.halte.avond .stopkaart .tijd{color:var(--neuzeke)}
+.stopkaart h3{font-family:var(--display);font-weight:650;font-size:19px;margin:3px 0 2px}
+.stopkaart .meta{font-size:13.5px;color:var(--ink-zacht);margin:0 0 6px}
+.stopkaart .waarom{font-size:14.5px;margin:0 0 8px}
+.stopkaart .noot{font-size:13px;color:var(--amber);margin:0 0 8px}
+.stopacties{display:flex;flex-wrap:wrap;gap:8px}
+.knopje{
+  border:1.5px solid var(--lijn);background:#fff;border-radius:9px;
+  padding:6px 11px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;
+  text-decoration:none;display:inline-block;
+}
+.knopje.groen{border-color:var(--leie);color:var(--leie-diep)}
+.leeg-halte .stopkaart{border-style:dashed;background:transparent;box-shadow:none}
+.plan-samenvatting{
+  margin:14px 0 4px;background:var(--ink);color:#EDEEE9;border-radius:var(--r);
+  padding:14px 16px;font-size:14.5px;
+}
+.plan-samenvatting b{font-family:var(--mono);font-weight:500}
+.plan-samenvatting .kopieer{margin-top:10px}
+.plan-leeg{
+  border:1.5px dashed var(--lijn);border-radius:var(--r);padding:22px 16px;
+  text-align:center;color:var(--ink-zacht);margin-top:14px;font-size:15px;
+}
+
+/* ---------- ontdek ---------- */
+.zoekrij{display:flex;gap:8px;margin:14px 0 10px}
+.zoekrij input{
+  flex:1;border:1.5px solid var(--lijn);border-radius:12px;padding:10px 14px;
+  font-size:15px;font-family:var(--body);background:#fff;color:var(--ink);
+}
+.catchips{margin-bottom:6px}
+.tegel{
+  background:var(--kaart);border:1px solid var(--lijn);border-radius:var(--r);
+  box-shadow:var(--schaduw);padding:12px 14px;margin:10px 0;
+}
+.tegel h3{font-family:var(--display);font-weight:650;font-size:18px;margin:0 0 1px}
+.tegel .meta{font-size:13.5px;color:var(--ink-zacht);margin:0 0 6px}
+.tegel .waarom{font-size:14.5px;margin:0 0 8px}
+.resultaat-info{font-size:13.5px;color:var(--ink-zacht);margin:4px 0 0}
+
+/* ---------- info ---------- */
+.info-blok{background:var(--kaart);border:1px solid var(--lijn);border-radius:var(--r);padding:14px 16px;margin:12px 0;font-size:14.5px}
+.info-blok h2{font-family:var(--display);font-size:19px;margin:0 0 6px}
+.info-blok ul{margin:6px 0;padding-left:20px}
+.info-blok li{margin:3px 0}
+
+h2.sectie{font-family:var(--display);font-weight:650;font-size:22px;margin:20px 0 4px}
+.stil{color:var(--ink-zacht);font-size:14px;margin:2px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <svg class="torens" viewBox="0 0 132 44" aria-hidden="true" focusable="false">
+      <!-- de drie torens: Sint-Niklaas, Belfort, Sint-Baafs -->
+      <path fill="currentColor" d="M8 44V22l4-5 4 5v22zM10 20l2-8 2 8z"/>
+      <path fill="currentColor" d="M30 44V24h3v-6l2-4 2 4v6h3v20z"/>
+      <path fill="currentColor" d="M58 44V16l5-9 5 9v28zM61 14l2-9 2 9z"/>
+      <path fill="currentColor" d="M92 44V26h4v-8l3-5 3 5v8h4v18z"/>
+      <path fill="currentColor" d="M120 44V30l3-4 3 4v14z"/>
+      <path fill="currentColor" d="M0 44h132v-2H0z" opacity=".5"/>
+    </svg>
+    <h1 class="wordmark"><span class="leie-t">’t</span> Plannerke</h1>
+    <p class="sub">Een dag in Gent, voor jullie twee. Kies, vergelijk en loop een haalbaar plan.</p>
+  </header>
+
+  <div id="feestenBanner" class="banner" hidden>
+    <strong>Gentse Feesten · 17 t/m 26 juli 2026</strong> <span class="badge ok">geverifieerd 17 jul 2026</span>
+    <p>Tien dagen gratis stadsfestival in de hele binnenstad: muziek op de pleinen, straattheater en dansen op de Vlasmarkt tot in de vroege uurtjes. Kies een feestdatum hieronder en het avondprogramma plant er automatisch omheen. <a href="https://gentsefeesten.stad.gent/" target="_blank" rel="noopener">Officieel programma</a></p>
+  </div>
+
+  <!-- ====================== PLAN ====================== -->
+  <section id="tab-plan" class="paneel actief" role="tabpanel" aria-label="Plan">
+    <form id="prefs" onsubmit="return false">
+      <fieldset class="vraag">
+        <legend>Welke dag?</legend>
+        <div class="chips">
+          <select id="dagKeuze" class="chip" aria-label="Kies de dag van jullie bezoek"></select>
+        </div>
+      </fieldset>
+      <fieldset class="vraag">
+        <legend>Welk deel van de dag?</legend>
+        <div class="chips" id="dagdeelChips" role="group" aria-label="Dagdeel"></div>
+      </fieldset>
+      <fieldset class="vraag">
+        <legend>Waar hebben jullie zin in? <span style="text-transform:none;letter-spacing:0;font-weight:500">(meerdere mag)</span></legend>
+        <div class="chips" id="sfeerChips" role="group" aria-label="Sfeer"></div>
+      </fieldset>
+      <fieldset class="vraag">
+        <legend>Budget per persoon</legend>
+        <div class="chips" id="budgetChips" role="group" aria-label="Budget"></div>
+      </fieldset>
+      <fieldset class="vraag">
+        <legend>Weer</legend>
+        <div class="chips" id="weerChips" role="group" aria-label="Weer"></div>
+      </fieldset>
+      <button type="button" class="maakplan" id="maakPlan">Maak ons plan</button>
+      <p class="stil" style="text-align:center">Niks invullen hoeft: één tik geeft al een compleet dagvoorstel.</p>
+    </form>
+
+    <div id="planUit"></div>
+  </section>
+
+  <!-- ====================== ONTDEK ====================== -->
+  <section id="tab-ontdek" class="paneel" role="tabpanel" aria-label="Ontdek" hidden>
+    <h2 class="sectie">Ontdek Gent</h2>
+    <p class="stil">Alle plekken uit de gids, met waarom ze bij jullie kunnen passen. Voeg iets toe aan het plan met één tik.</p>
+    <div class="zoekrij">
+      <input id="zoek" type="search" placeholder="Zoek op naam, buurt of trefwoord…" aria-label="Zoeken">
+    </div>
+    <div class="chips catchips" id="catChips" role="group" aria-label="Categorie"></div>
+    <p class="resultaat-info" id="resultaatInfo"></p>
+    <div id="ontdekLijst"></div>
+  </section>
+
+  <!-- ====================== INFO ====================== -->
+  <section id="tab-info" class="paneel" role="tabpanel" aria-label="Info" hidden>
+    <h2 class="sectie">Over de gegevens</h2>
+    <div class="info-blok">
+      <h2>Wat betekenen de labels?</h2>
+      <p><span class="badge ok">geverifieerd</span> — op <b>17 juli 2026</b> gecontroleerd bij een officiële of primaire bron (o.a. stad.gent, visit.gent.be, sintbaafskathedraal.be, gent-watertoerist.be). De bron staat bij de plek.</p>
+      <p><span class="badge let">kan gewijzigd zijn</span> — betrouwbare, maar niet vandaag herbevestigde informatie (typische openingstijden, richtprijzen, adressen). Controleer voor vertrek even de bronlink, zeker tijdens de Gentse Feesten: dan gelden op veel plekken afwijkende uren en drukte.</p>
+      <p>Prijzen zijn richtprijzen per persoon. Looptijden zijn schattingen op basis van afstand door de compacte binnenstad (stevige wandelpas).</p>
+    </div>
+    <div class="info-blok">
+      <h2>Handig voor onderweg</h2>
+      <ul>
+        <li>Actueel weer: <a href="https://www.meteo.be/nl/gent" target="_blank" rel="noopener">KMI — Gent</a></li>
+        <li>Officiële stadsgids: <a href="https://visit.gent.be/nl" target="_blank" rel="noopener">visit.gent.be</a></li>
+        <li>Gentse Feesten (17–26 juli 2026): <a href="https://gentsefeesten.stad.gent/" target="_blank" rel="noopener">gentsefeesten.stad.gent</a></li>
+        <li>Openbaar vervoer: <a href="https://www.delijn.be" target="_blank" rel="noopener">De Lijn</a> (tram 1 verbindt station Gent-Sint-Pieters met de Korenmarkt)</li>
+      </ul>
+    </div>
+    <div class="info-blok">
+      <h2>Wat deze app wél en niet doet</h2>
+      <ul>
+        <li>De app werkt volledig offline op jullie telefoon; er worden geen gegevens verstuurd of opgeslagen.</li>
+        <li>De app reserveert of betaalt niets. Links openen alleen de officiële site of de kaart; boeken doen jullie zelf en bevestig je daar bewust.</li>
+        <li>Live drukte, actuele wachttijden en last-minute sluitingen kent de app niet — daarvoor staan de bronlinks bij elke plek.</li>
+        <li>Een plan is een voorstel, geen dwangbuis: wissel of verwijder elke stop met één tik.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<nav class="tabs" aria-label="Hoofdnavigatie">
+  <button type="button" data-tab="plan" aria-selected="true">Plan</button>
+  <button type="button" data-tab="ontdek" aria-selected="false">Ontdek</button>
+  <button type="button" data-tab="info" aria-selected="false">Info</button>
+</nav>
+
+<script>
+"use strict";
+/* =====================================================================
+   GEGEVENS — gids van Gent
+   status: "geverifieerd" = op 17 jul 2026 gecontroleerd bij de bron
+           "indicatief"   = betrouwbaar maar mogelijk gewijzigd
+   open: per weekdag (ma..zo) lijst [startMin, eindMin]; "altijd" = 24/7
+   prijs: [min,max] richtprijs p.p. in euro; duur in minuten
+   slots: waar het in een dagplan past
+   sfeer: cultuur | romantisch | bourgondisch | actief | feest
+===================================================================== */
+/*PURE-START*/
+const GECHECKT = "17 jul 2026";
+const U = (h,m)=>h*60+(m||0);
+const DAGEN = ["ma","di","wo","do","vr","za","zo"];
+function uren(spec){ // spec: {ma:[[a,b]],...} of "altijd"
+  return spec;
+}
+const ALLEDAGEN = s=>({ma:s,di:s,wo:s,do:s,vr:s,za:s,zo:s});
+
+const DATA = [
+{
+ id:"gravensteen", naam:"Gravensteen", cat:"bezienswaardigheid",
+ slots:["hoofd","middag"], sfeer:["cultuur","actief"], binnen:"beide",
+ buurt:"Sint-Veerleplein 11", lat:51.0573, lng:3.7208,
+ prijs:[13,14], duur:90, budget:2,
+ open:ALLEDAGEN([[U(10),U(18)]]), laatsteToegang:U(16,40),
+ status:"indicatief",
+ deelsGeverifieerd:"Laatste tickets om 16.40 u (bron: Visit Gent, 17 jul 2026).",
+ bron:{naam:"gravensteen.stad.gent", url:"https://historischehuizen.stad.gent/nl/gravensteen"},
+ waarom:"Het enige overgebleven middeleeuwse waterkasteel van Vlaanderen, midden in de stad. De audiogids van Wouter Deprez maakt er samen rondlopen echt grappig — geen droge geschiedenisles.",
+ tip:"Koop online een tijdslot; de torentrappen zijn smal maar het uitzicht bovenop is het waard."
+},
+{
+ id:"lamgods", naam:"Sint-Baafskathedraal & Lam Gods", cat:"bezienswaardigheid",
+ slots:["hoofd","middag"], sfeer:["cultuur","romantisch"], binnen:"binnen",
+ buurt:"Sint-Baafsplein", lat:51.0530, lng:3.7266,
+ prijs:[0,16], duur:75, budget:1,
+ open:{ma:[[U(10),U(17)]],di:[[U(10),U(17)]],wo:[[U(10),U(17)]],do:[[U(10),U(17)]],vr:[[U(10),U(17)]],za:[[U(10),U(17)]],zo:[[U(13),U(17)]]},
+ laatsteToegang:U(16,0),
+ status:"geverifieerd",
+ bron:{naam:"sintbaafskathedraal.be", url:"https://www.sintbaafskathedraal.be/nl/praktisch/openingsuren/"},
+ waarom:"Het beroemdste altaarstuk ter wereld, van de gebroeders Van Eyck. De kathedraal zelf is gratis; het Lam Gods bekijk je met een AR-bril die het verhaal om jullie heen tot leven brengt.",
+ noot:"Let op: t/m voorjaar 2027 zijn 7 van de 20 panelen in restauratie en vervangen door HD-foto’s. Bezoekerscentrum ma–za 10–17 u, zo 13–17 u; laatste AR-tijdslot 16.00 u.",
+ tip:"In het weekend staan de panelen zó opgesteld dat je open én gesloten zijden ziet."
+},
+{
+ id:"belfort", naam:"Belfort beklimmen", cat:"bezienswaardigheid",
+ slots:["hoofd","middag"], sfeer:["cultuur","actief","romantisch"], binnen:"beide",
+ buurt:"Sint-Baafsplein", lat:51.0536, lng:3.7249,
+ prijs:[11,12], duur:50, budget:2,
+ open:ALLEDAGEN([[U(10),U(18)]]),
+ status:"indicatief",
+ bron:{naam:"historischehuizen.stad.gent", url:"https://historischehuizen.stad.gent/nl/belfort"},
+ waarom:"Werelderfgoed met het mooiste uitzicht over de drie torens en de daken van de Kuip — er is zelfs een lift voor het grootste stuk. Bovenin hangt de draak die het symbool van de stad is.",
+ tip:"Ga aan het begin of einde van de dag voor het mooiste licht op de daken."
+},
+{
+ id:"rondvaart", naam:"Rondvaart op de Leie (Graslei)", cat:"activiteit",
+ slots:["hoofd","middag"], sfeer:["romantisch","cultuur"], binnen:"buiten",
+ buurt:"Graslei", lat:51.0549, lng:3.7215,
+ prijs:[11,11], duur:40, budget:2,
+ open:ALLEDAGEN([[U(10),U(18)]]),
+ status:"geverifieerd",
+ bron:{naam:"gent-watertoerist.be", url:"https://www.gent-watertoerist.be/boottochten-gent/individueel/gegidste-rondvaart-40-minuten.html"},
+ waarom:"Veertig minuten met gids over Leie en Lieve tot aan het Rabot — de gevels zien er vanaf het water nóg beter uit. Elke 15 à 20 minuten een afvaart, reserveren hoeft niet.",
+ noot:"€ 11 p.p., dagelijks 10–18 u (geverifieerd 17 jul 2026). Open of overdekte boot, afhankelijk van het weer.",
+ tip:"Tijdens de Gentse Feesten (18–26 juli) varen er ook theatertochten met acteurs aan boord (€ 16)."
+},
+{
+ id:"feesttocht", naam:"Theater langs het Water (Feesten-rondvaart)", cat:"activiteit",
+ slots:["middag","avond"], sfeer:["feest","romantisch"], binnen:"buiten",
+ buurt:"Graslei", lat:51.0549, lng:3.7215,
+ prijs:[16,16], duur:50, budget:2,
+ open:ALLEDAGEN([[U(11),U(20)]]), alleenFeesten:true,
+ status:"geverifieerd",
+ bron:{naam:"gent-watertoerist.be", url:"https://www.gent-watertoerist.be/"},
+ waarom:"Speciale Gentse Feesten-boottocht met theater: “’t Es tinder en tander”, over daten en Cupido — in sappig Gents. Best passend voor een koppel, toch?",
+ noot:"Alleen 18 t/m 26 juli 2026. € 16 p.p. Tijden variëren per dag; check even de site."
+},
+{
+ id:"michielsbrug", naam:"Sint-Michielsbrug", cat:"plek",
+ slots:["tussen","avond"], sfeer:["romantisch"], binnen:"buiten",
+ buurt:"tussen Korenlei en Graslei", lat:51.0538, lng:3.7202,
+ prijs:[0,0], duur:15, budget:1,
+ open:"altijd", status:"indicatief",
+ bron:{naam:"visit.gent.be", url:"https://visit.gent.be/nl/zien-doen/sint-michielsbrug"},
+ waarom:"Dé fotoplek van Gent: vanaf het midden van de brug zie je de drie torens op één lijn én de Graslei aan het water. Gratis, altijd open, en bij zonsondergang ronduit romantisch.",
+ tip:"Kom rond het blauwe uur terug als de verlichting aangaat — Gent heeft een bekroond lichtplan."
+},
+{
+ id:"graslei", naam:"Graslei & Korenlei", cat:"plek",
+ slots:["tussen","borrel"], sfeer:["romantisch","bourgondisch"], binnen:"buiten",
+ buurt:"historisch hart", lat:51.0549, lng:3.7218,
+ prijs:[0,8], duur:45, budget:1,
+ open:"altijd", status:"indicatief",
+ bron:{naam:"visit.gent.be", url:"https://visit.gent.be/nl/zien-doen/graslei-en-korenlei"},
+ waarom:"De oude middeleeuwse haven: gildehuizen aan het water en trappen waar half Gent op zit. Neem iets te drinken mee en zit gewoon even aan de kade — hier hoeft niks.",
+ tip:"Tijdens de Gentse Feesten is dit Polé Polé-terrein: overdag terrasjes, ’s avonds wereldmuziek."
+},
+{
+ id:"werregaren", naam:"Werregarenstraatje (graffitistraatje)", cat:"plek",
+ slots:["tussen"], sfeer:["actief","cultuur"], binnen:"buiten",
+ buurt:"tussen Hoogpoort en Onderstraat", lat:51.0546, lng:3.7245,
+ prijs:[0,0], duur:15, budget:1,
+ open:"altijd", status:"indicatief",
+ bron:{naam:"visit.gent.be", url:"https://visit.gent.be/nl/zien-doen/graffitistraatje"},
+ waarom:"Een steegje waar graffiti legaal is en de kunst dus elke week verandert — jullie foto van vandaag bestaat volgende maand niet meer.",
+ tip:"Ligt precies tussen de kathedraal en de Vrijdagmarkt: perfect tussendoortje."
+},
+{
+ id:"patershol", naam:"Dwalen door het Patershol", cat:"plek",
+ slots:["tussen","borrel"], sfeer:["romantisch","bourgondisch","cultuur"], binnen:"buiten",
+ buurt:"achter het Gravensteen", lat:51.0580, lng:3.7225,
+ prijs:[0,0], duur:30, budget:1,
+ open:"altijd", status:"indicatief",
+ bron:{naam:"visit.gent.be", url:"https://visit.gent.be/nl/zien-doen/patershol"},
+ waarom:"Middeleeuws doolhofje van kasseistraatjes, nu dé restaurantbuurt. Overdag stil en fotogeniek, ’s avonds warm verlicht — ideaal om vóór het eten samen te verdwalen.",
+ tip:"Loop via de Kraanlei langs de gevel met de zes gebeeldhouwde maskers."
+},
+{
+ id:"vrijdagmarkt", naam:"Vrijdagmarkt & Dulle Griet-kanon", cat:"plek",
+ slots:["tussen"], sfeer:["cultuur","bourgondisch"], binnen:"buiten",
+ buurt:"Vrijdagmarkt", lat:51.0570, lng:3.7263,
+ prijs:[0,0], duur:20, budget:1,
+ open:"altijd", status:"indicatief",
+ bron:{naam:"visit.gent.be", url:"https://visit.gent.be/nl/zien-doen/vrijdagmarkt"},
+ waarom:"Het oudste marktplein van de stad, met standbeeld van volksheld Jacob van Artevelde. Om de hoek ligt het reusachtige rode kanon ‘Dulle Griet’ dat nooit één schot loste.",
+ tip:"Op vrijdagochtend is er markt; tijdens de Feesten staat hier een groot podium."
+},
+{
+ id:"krook", naam:"De Krook (stadsbibliotheek)", cat:"plek",
+ slots:["tussen"], sfeer:["cultuur"], binnen:"binnen",
+ buurt:"Miriam Makebaplein", lat:51.0492, lng:3.7277,
+ prijs:[0,0], duur:30, budget:1,
+ open:{ma:[[U(10),U(19)]],di:[[U(10),U(19)]],wo:[[U(10),U(19)]],do:[[U(10),U(19)]],vr:[[U(10),U(19)]],za:[[U(10),U(17)]],zo:null},
+ status:"indicatief",
+ bron:{naam:"dekrook.be", url:"https://dekrook.be"},
+ waarom:"Spectaculair bibliotheekgebouw van roestbruin staal aan het water — gratis binnenlopen, mooi uitzicht vanaf de leesverdiepingen, en een prima plek om even droog en rustig te zitten.",
+ tip:"Perfecte regen-uitwijk vlak bij het centrum."
+},
+{
+ id:"msk", naam:"MSK — Museum voor Schone Kunsten", cat:"museum",
+ slots:["hoofd","middag"], sfeer:["cultuur"], binnen:"binnen",
+ buurt:"Citadelpark", lat:51.0417, lng:3.7218,
+ prijs:[14,16], duur:110, budget:2,
+ open:{ma:null,di:[[U(9,30),U(17,30)]],wo:[[U(9,30),U(17,30)]],do:[[U(9,30),U(17,30)]],vr:[[U(9,30),U(17,30)]],za:[[U(10),U(18)]],zo:[[U(10),U(18)]]},
+ status:"indicatief",
+ bron:{naam:"mskgent.be", url:"https://www.mskgent.be"},
+ waarom:"Van Vlaamse Primitieven tot Magritte — én je kunt er de restaurateurs van het Lam Gods live aan het werk zien (di–vr; in het weekend staan de panelen opgesteld). Uniek: zoiets zie je nergens anders.",
+ noot:"Maandag gesloten. Restauratieatelier geverifieerd via Visit Gent (17 jul 2026); tijden kunnen wijzigen."
+},
+{
+ id:"smak", naam:"S.M.A.K. — hedendaagse kunst", cat:"museum",
+ slots:["hoofd","middag"], sfeer:["cultuur"], binnen:"binnen",
+ buurt:"Citadelpark", lat:51.0426, lng:3.7226,
+ prijs:[14,16], duur:100, budget:2,
+ open:{ma:null,di:[[U(9,30),U(17,30)]],wo:[[U(9,30),U(17,30)]],do:[[U(9,30),U(17,30)]],vr:[[U(9,30),U(17,30)]],za:[[U(10),U(18)]],zo:[[U(10),U(18)]]},
+ status:"indicatief",
+ bron:{naam:"smak.be", url:"https://smak.be"},
+ waarom:"Eigenwijs museum voor hedendaagse kunst, recht tegenover het MSK — leuk contrastprogramma: eerst Van Eyck-sferen, dan iets dat schuurt en verrast.",
+ noot:"Maandag gesloten. Controleer vooraf welke tentoonstellingen er lopen."
+},
+{
+ id:"stam", naam:"STAM — Stadsmuseum Gent", cat:"museum",
+ slots:["hoofd","middag"], sfeer:["cultuur"], binnen:"binnen",
+ buurt:"Bijlokesite", lat:51.0452, lng:3.7150,
+ prijs:[10,12], duur:90, budget:2,
+ open:{ma:[[U(9),U(17)]],di:[[U(9),U(17)]],wo:null,do:[[U(9),U(17)]],vr:[[U(9),U(17)]],za:[[U(10),U(18)]],zo:[[U(10),U(18)]]},
+ status:"indicatief",
+ bron:{naam:"stamgent.be", url:"https://stamgent.be"},
+ waarom:"Hier snap je in anderhalf uur hoe Gent Gent werd — met een reusachtige luchtfoto op de vloer waar je sámen overheen loopt om alles wat je die dag zag terug te vinden.",
+ noot:"Sluitingsdag kan afwijken; controleer vooraf even de site."
+},
+{
+ id:"alijn", naam:"Huis van Alijn", cat:"museum",
+ slots:["hoofd","middag"], sfeer:["cultuur","romantisch"], binnen:"binnen",
+ buurt:"Kraanlei (Patershol)", lat:51.0567, lng:3.7233,
+ prijs:[8,10], duur:75, budget:1,
+ open:{ma:[[U(9),U(17)]],di:null,wo:[[U(9),U(17)]],do:[[U(9),U(17)]],vr:[[U(9),U(17)]],za:[[U(10),U(18)]],zo:[[U(10),U(18)]]},
+ status:"indicatief",
+ bron:{naam:"huisvanalijn.be", url:"https://huisvanalijn.be"},
+ waarom:"Museum van het dagelijks leven, in een oud godshuis met binnentuin aan de Leie: geuren, super-8-filmpjes en spulletjes van vroeger. Gegarandeerd “dat hadden wij thuis ook!”-momenten.",
+ noot:"Sluitingsdag kan afwijken; controleer vooraf even de site."
+},
+{
+ id:"gum", naam:"GUM & Plantentuin", cat:"museum",
+ slots:["hoofd","middag"], sfeer:["cultuur","actief"], binnen:"beide",
+ buurt:"K.L. Ledeganckstraat 35", lat:51.0367, lng:3.7245,
+ prijs:[0,12], duur:90, budget:1,
+ open:{ma:[[U(9),U(17)]],di:[[U(9),U(17)]],wo:null,do:[[U(9),U(17)]],vr:[[U(9),U(17)]],za:[[U(10),U(18)]],zo:[[U(10),U(18)]]},
+ status:"indicatief",
+ bron:{naam:"gum.gent", url:"https://www.gum.gent"},
+ waarom:"Museum over twijfel en wetenschap, mét gratis botanische tuin ernaast — serres vol tropisch groen, verrassend rustig. Fijn als jullie even weg willen uit de drukte van de Kuip.",
+ noot:"Doet in 2026 ook mee aan het Gentse Feesten-programma (bron: gentsefeesten.stad.gent)."
+},
+{
+ id:"sintpieters", naam:"Sint-Pietersabdij & tuin", cat:"plek",
+ slots:["tussen","middag"], sfeer:["romantisch","cultuur"], binnen:"beide",
+ buurt:"Sint-Pietersplein", lat:51.0426, lng:3.7267,
+ prijs:[0,0], duur:40, budget:1,
+ open:ALLEDAGEN([[U(10),U(18)]]),
+ status:"indicatief",
+ bron:{naam:"historischehuizen.stad.gent", url:"https://historischehuizen.stad.gent/nl/sint-pietersabdij"},
+ waarom:"Verborgen abdijtuin met wijngaard en uitzicht op de torens — veel Gentenaars kennen ’m niet eens. De tuin is gratis; een stil bankje voor jullie tweeën is zo gevonden.",
+ tip:"Combineert mooi met GUM/Plantentuin of een koffie op het Sint-Pietersplein."
+},
+{
+ id:"citadel", naam:"Citadelpark", cat:"plek",
+ slots:["tussen"], sfeer:["actief","romantisch"], binnen:"buiten",
+ buurt:"tussen centrum en station", lat:51.0400, lng:3.7210,
+ prijs:[0,0], duur:35, budget:1,
+ open:"altijd", status:"indicatief",
+ bron:{naam:"stad.gent", url:"https://stad.gent/nl/natuur-milieu/natuur/parken/citadelpark"},
+ waarom:"Groene long met vijvers, grotten en een waterval — even benen strekken tussen twee musea door, of picknicken als de zon meewerkt.",
+ tip:"Ligt pal naast MSK en S.M.A.K."
+},
+
+/* ------------------- eten & drinken ------------------- */
+{
+ id:"mokabon", naam:"Mokabon", cat:"koffie",
+ slots:["koffie"], sfeer:["bourgondisch","romantisch"], binnen:"binnen",
+ buurt:"Donkersteeg 35", lat:51.0547, lng:3.7231,
+ prijs:[4,8], duur:35, budget:1,
+ open:{ma:[[U(8),U(18)]],di:[[U(8),U(18)]],wo:[[U(8),U(18)]],do:[[U(8),U(18)]],vr:[[U(8),U(18)]],za:[[U(8),U(18)]],zo:[[U(9),U(18)]]},
+ status:"indicatief",
+ bron:{naam:"mokabon.be", url:"https://www.mokabon.be"},
+ waarom:"Koffiebranderij sinds 1937, met de geur van versgebrande bonen in een piepklein steegje. Geen hippe latte-art maar écht Gents ontbijtgevoel — en dat ruik je al van buiten.",
+ tip:"Neem er een boterkoek bij."
+},
+{
+ id:"simonsays", naam:"Simon Says", cat:"koffie",
+ slots:["koffie"], sfeer:["bourgondisch"], binnen:"beide",
+ buurt:"Sluizeken 8 (rand Patershol)", lat:51.0592, lng:3.7247,
+ prijs:[6,14], duur:45, budget:1,
+ open:{ma:null,di:null,wo:[[U(9),U(17)]],do:[[U(9),U(17)]],vr:[[U(9),U(17)]],za:[[U(9),U(17)]],zo:[[U(9),U(17)]]},
+ status:"indicatief",
+ bron:{naam:"simon-says.be", url:"https://www.simon-says.be"},
+ waarom:"Kleurrijk koffiehuis in een art-nouveauhoekpand: goede espresso, dikke plakken banana bread en terras met zicht op het begin van het Patershol.",
+ noot:"Openingsdagen wisselen weleens; check vooraf."
+},
+{
+ id:"ballsglory", naam:"Balls & Glory", cat:"lunch",
+ slots:["lunch"], sfeer:["bourgondisch"], binnen:"binnen",
+ buurt:"Jakobijnenstraat 6", lat:51.0559, lng:3.7243,
+ prijs:[12,17], duur:50, budget:2,
+ open:{ma:[[U(11,30),U(14,30)]],di:[[U(11,30),U(14,30)]],wo:[[U(11,30),U(14,30)]],do:[[U(11,30),U(14,30)]],vr:[[U(11,30),U(14,30)]],za:[[U(11,30),U(15)]],zo:null},
+ status:"indicatief",
+ bron:{naam:"ballsnglory.be", url:"https://www.ballsnglory.be"},
+ waarom:"Gents lunchinstituut: één reuzengehaktbal (ook veggie) gevuld met lopende saus, op stoemp. Snel, betaalbaar en verrassend goed — ideaal om de middag niet te verliezen aan lang tafelen.",
+ noot:"Zondag doorgaans gesloten; tijden kunnen afwijken."
+},
+{
+ id:"souplounge", naam:"Soup Lounge", cat:"lunch",
+ slots:["lunch"], sfeer:["bourgondisch"], binnen:"binnen",
+ buurt:"Zuivelbrugstraat 6 (bij Vrijdagmarkt)", lat:51.0564, lng:3.7250,
+ prijs:[7,11], duur:40, budget:1,
+ open:ALLEDAGEN([[U(11),U(16)]]),
+ status:"indicatief",
+ bron:{naam:"souplounge.be", url:"https://www.souplounge.be"},
+ waarom:"Grote kommen verse soep met brood en fruit voor een paar euro, aan de Leie. De budgetvriendelijkste warme lunch van het centrum — en snel, dus meer tijd voor de rest.",
+ noot:"Tijden kunnen afwijken; check vooraf."
+},
+{
+ id:"frituurjozef", naam:"Frituur Jozef", cat:"lunch",
+ slots:["lunch","diner","avond"], sfeer:["bourgondisch","feest"], binnen:"buiten",
+ buurt:"Vrijdagmarkt", lat:51.0569, lng:3.7261,
+ prijs:[6,10], duur:30, budget:1,
+ open:ALLEDAGEN([[U(11,30),U(21)]]),
+ status:"indicatief",
+ bron:{naam:"visit.gent.be", url:"https://visit.gent.be/nl"},
+ waarom:"Frietkot in een kiosk op de Vrijdagmarkt, al generaties lang. Puntzak dubbelgebakken frieten op een bankje op het oudste marktplein: goedkoper wordt Bourgondisch Gent niet.",
+ noot:"Sluitingsdag en uren wisselen; tijdens de Feesten meestal langer open."
+},
+{
+ id:"klokhuys", naam:"’t Klokhuys", cat:"diner",
+ slots:["diner"], sfeer:["bourgondisch","romantisch"], binnen:"binnen",
+ buurt:"Corduwaniersstraat 65 (Patershol)", lat:51.0577, lng:3.7230,
+ prijs:[28,45], duur:100, budget:3,
+ open:{ma:null,di:[[U(18),U(22)]],wo:[[U(18),U(22)]],do:[[U(18),U(22)]],vr:[[U(18),U(22,30)]],za:[[U(18),U(22,30)]],zo:[[U(18),U(22)]]},
+ status:"indicatief",
+ bron:{naam:"klokhuys.gent", url:"https://www.klokhuys.gent"},
+ waarom:"Vlaamse klassiekers in het hart van het Patershol: Gentse stoverij met frietjes, waterzooi zoals het hoort. Gezellig-donker interieur, geen poespas — precies goed na een dag stad.",
+ noot:"Reserveren aangeraden, zeker in het weekend en tijdens de Feesten."
+},
+{
+ id:"amadeus", naam:"Amadeus (ribbetjes à volonté)", cat:"diner",
+ slots:["diner"], sfeer:["bourgondisch","feest"], binnen:"binnen",
+ buurt:"Plotersgracht 8 (Patershol)", lat:51.0582, lng:3.7222,
+ prijs:[25,32], duur:100, budget:2,
+ open:ALLEDAGEN([[U(18),U(23)]]),
+ status:"indicatief",
+ bron:{naam:"amadeusgent.be", url:"https://amadeusgent.be"},
+ waarom:"Gents instituut: spare ribs zoveel je kunt, huiswijn uit flessen op tafel, art-nouveaudecor en lawaaierige gezelligheid. Niet chic, wél een avond waar je het nog lang over hebt.",
+ noot:"Reserveren sterk aangeraden."
+},
+{
+ id:"botaniste", naam:"Le Botaniste", cat:"diner",
+ slots:["diner","lunch"], sfeer:["bourgondisch","romantisch"], binnen:"binnen",
+ buurt:"Hoornstraat 13", lat:51.0530, lng:3.7222,
+ prijs:[16,26], duur:70, budget:2,
+ open:ALLEDAGEN([[U(11,30),U(21,30)]]),
+ status:"indicatief",
+ bron:{naam:"lebotaniste.be", url:"https://www.lebotaniste.be"},
+ waarom:"100% plantaardig eten in een oud apothekersdecor, met natuurwijn per glas — in Gent, veggiehoofdstad van Europa, hoort minstens één groene maaltijd. Licht genoeg om daarna nog de avond in te gaan.",
+ noot:"Tijden kunnen afwijken; check vooraf."
+},
+{
+ id:"holyfood", naam:"Holy Food Market", cat:"diner",
+ slots:["diner","borrel"], sfeer:["bourgondisch","feest"], binnen:"binnen",
+ buurt:"Beverhoutplein 15", lat:51.0559, lng:3.7286,
+ prijs:[18,35], duur:90, budget:2,
+ open:{ma:null,di:null,wo:[[U(12),U(23)]],do:[[U(12),U(23)]],vr:[[U(12),U(24)]],za:[[U(12),U(24)]],zo:[[U(12),U(22)]]},
+ status:"indicatief",
+ bron:{naam:"holyfoodmarket.be", url:"https://www.holyfoodmarket.be"},
+ waarom:"Foodhal in een 16e-eeuwse kapel: ieder kiest z’n eigen keuken (sushi, tapas, pasta…) en jullie zitten toch samen. Handig als jullie nooit hetzelfde willen eten.",
+ noot:"Openingsdagen wisselen; controleer vooraf zeker even de site."
+},
+{
+ id:"dulle", naam:"Dulle Griet (biercafé)", cat:"bar",
+ slots:["borrel","avond"], sfeer:["bourgondisch","feest"], binnen:"binnen",
+ buurt:"Vrijdagmarkt 50", lat:51.0568, lng:3.7266,
+ prijs:[5,12], duur:60, budget:1,
+ open:ALLEDAGEN([[U(12),U(24)]]),
+ status:"indicatief",
+ bron:{naam:"dullegriet.be", url:"https://www.dullegriet.be"},
+ waarom:"Meer dan 500 bieren, en voor het beruchte ‘Max’-glas geef je één schoen in onderpand — die gaat in een mandje naar het plafond. Ja, echt. Klinkt als een verhaal voor thuis.",
+ tip:"Probeer een Gruut of een Gentse Strop als lokaal bier."
+},
+{
+ id:"dreupelkot", naam:"’t Dreupelkot (jenevercafé)", cat:"bar",
+ slots:["borrel","avond"], sfeer:["bourgondisch","romantisch"], binnen:"binnen",
+ buurt:"Groentenmarkt 12, aan het water", lat:51.0557, lng:3.7225,
+ prijs:[4,9], duur:45, budget:1,
+ open:ALLEDAGEN([[U(16),U(24)]]),
+ status:"indicatief",
+ bron:{naam:"visit.gent.be", url:"https://visit.gent.be/nl/eten-drinken/t-dreupelkot"},
+ waarom:"Piepklein bruin café van jeneverlegende Pol, met tientallen huisgemaakte dreupels (probeer vanille). Eén glaasje aan de Leie en jullie snappen Gent.",
+ tip:"Naast de deur zit het Waterhuis aan de Bierkant, mét terras op het water."
+},
+{
+ id:"waterhuis", naam:"Waterhuis aan de Bierkant", cat:"bar",
+ slots:["borrel","avond"], sfeer:["bourgondisch","romantisch"], binnen:"beide",
+ buurt:"Groentenmarkt 9", lat:51.0557, lng:3.7227,
+ prijs:[5,12], duur:60, budget:1,
+ open:ALLEDAGEN([[U(11),U(24)]]),
+ status:"indicatief",
+ bron:{naam:"waterhuisaandebierkant.be", url:"https://www.waterhuisaandebierkant.be"},
+ waarom:"Bierkaart vol Vlaamse klassiekers en een terras pál boven het water van de Leie — bij avondlicht een van de fijnste plekjes van de stad om te blijven plakken.",
+ tip:"Terras is klein: kom net vóór het aperitiefuur."
+},
+{
+ id:"cobbler", naam:"The Cobbler (cocktailbar)", cat:"bar",
+ slots:["borrel","avond"], sfeer:["romantisch"], binnen:"binnen",
+ buurt:"Graslei 16, in hotel 1898 The Post", lat:51.0546, lng:3.7220,
+ prijs:[13,18], duur:75, budget:3,
+ open:{ma:null,di:null,wo:[[U(17),U(24)]],do:[[U(17),U(24)]],vr:[[U(16),U(24)]],za:[[U(16),U(24)]],zo:[[U(16),U(23)]]},
+ status:"indicatief",
+ bron:{naam:"zannierhotels.com", url:"https://www.zannierhotels.com/1898thepost/en/"},
+ waarom:"Cocktails in het oude postgebouw aan de Graslei: fluweel, gedimd licht, uitzicht op de torens. De duurste borrel van dit lijstje, maar ook de meest date-waardige.",
+ noot:"Openingsdagen wisselen; check vooraf."
+},
+{
+ id:"gruut", naam:"Stadsbrouwerij Gruut", cat:"bar",
+ slots:["borrel","middag"], sfeer:["bourgondisch","actief"], binnen:"binnen",
+ buurt:"Rembert Dodoensdreef 1", lat:51.0516, lng:3.7300,
+ prijs:[6,15], duur:60, budget:2,
+ open:{ma:null,di:null,wo:[[U(11),U(19)]],do:[[U(11),U(19)]],vr:[[U(11),U(21)]],za:[[U(11),U(21)]],zo:[[U(11),U(19)]]},
+ status:"indicatief",
+ bron:{naam:"gruut.be", url:"https://gruut.be"},
+ waarom:"Gents bier gebrouwen met kruiden in plaats van hop — middeleeuws recept, modern proeflokaal tussen de brouwketels. Proefplankje delen is hier het beste plan.",
+ noot:"Uren en rondleidingen wisselen; check vooraf."
+},
+{
+ id:"cuberdon", naam:"Neuzekes op de Groentenmarkt", cat:"zoet",
+ slots:["zoet"], sfeer:["bourgondisch","romantisch"], binnen:"buiten",
+ buurt:"Groentenmarkt", lat:51.0556, lng:3.7228,
+ prijs:[3,5], duur:15, budget:1,
+ open:ALLEDAGEN([[U(10),U(18)]]),
+ status:"indicatief",
+ bron:{naam:"visit.gent.be", url:"https://visit.gent.be/nl/eten-drinken/cuberdons"},
+ waarom:"Het paarse kegelsnoepje van Gent, met vloeibaar frambozenhart. De twee kraampjes maakten er jarenlang publiekelijk ruzie om — proef en kies zelf een kamp.",
+ tip:"Vers gekocht zijn ze het lekkerst: binnen een week opeten (geen straf)."
+},
+{
+ id:"himschoot", naam:"Bakkerij Himschoot", cat:"zoet",
+ slots:["zoet","koffie"], sfeer:["bourgondisch"], binnen:"binnen",
+ buurt:"Groentenmarkt 1", lat:51.0558, lng:3.7230,
+ prijs:[2,6], duur:15, budget:1,
+ open:ALLEDAGEN([[U(7),U(18)]]),
+ status:"indicatief",
+ bron:{naam:"visit.gent.be", url:"https://visit.gent.be/nl/eten-drinken/bakkerij-himschoot"},
+ waarom:"De oudste bakkerij van Gent, in een sprookjesgeveltje. Haal een mastel (Gents kaneelbroodje) of een frangipane voor onderweg.",
+ noot:"Sluitingsdag kan voorkomen; er staat weleens een rijtje — dat is een goed teken."
+},
+{
+ id:"tierenteyn", naam:"Tierenteyn-Verlent (mosterd sinds 1790)", cat:"zoet",
+ slots:["zoet","tussen"], sfeer:["cultuur","bourgondisch"], binnen:"binnen",
+ buurt:"Groentenmarkt 3", lat:51.0557, lng:3.7227,
+ prijs:[3,8], duur:15, budget:1,
+ open:{ma:[[U(9),U(18)]],di:[[U(9),U(18)]],wo:[[U(9),U(18)]],do:[[U(9),U(18)]],vr:[[U(9),U(18)]],za:[[U(9),U(18)]],zo:null},
+ status:"indicatief",
+ bron:{naam:"tierenteyn-verlent.be", url:"https://www.tierenteyn-verlent.be"},
+ waarom:"Winkeltje uit 1790 waar scherpe mosterd nog uit een houten vat in stenen potjes wordt geschept — het origineelste (en goedkoopste) souvenir van de stad.",
+ noot:"Zondag doorgaans gesloten."
+},
+{
+ id:"feesten", naam:"Gentse Feesten — pleinen & podia", cat:"evenement",
+ slots:["avond","middag"], sfeer:["feest","bourgondisch"], binnen:"buiten",
+ buurt:"hele binnenstad", lat:51.0553, lng:3.7245,
+ prijs:[0,15], duur:150, budget:1,
+ open:ALLEDAGEN([[U(11),U(24)]]), alleenFeesten:true,
+ status:"geverifieerd",
+ bron:{naam:"gentsefeesten.stad.gent", url:"https://gentsefeesten.stad.gent/"},
+ waarom:"Tien dagen gratis stadsfestival (17–26 juli 2026): wereldmuziek bij Polé Polé aan de Graslei, Boomtown op de Kouter, volkse podia op Sint-Baafsplein en Bij Sint-Jacobs — en dansen op de Vlasmarkt tot in de vroege uurtjes.",
+ noot:"Toegang gratis; eten/drinken op de pleinen reken je zelf af. Reken op drukte, zeker in het eerste weekend.",
+ tip:"Kies vooraf één of twee pleinen uit het officiële programma in plaats van doelloos rond te schuiven — al is dat laatste óók een Gentse traditie."
+},
+{
+ id:"lichtwandeling", naam:"Avondwandeling langs het lichtplan", cat:"activiteit",
+ slots:["avond"], sfeer:["romantisch"], binnen:"buiten",
+ buurt:"start Sint-Michielsbrug", lat:51.0538, lng:3.7202,
+ prijs:[0,0], duur:60, budget:1,
+ open:ALLEDAGEN([[U(21),U(24)]]),
+ status:"indicatief",
+ bron:{naam:"visit.gent.be", url:"https://visit.gent.be/nl/zien-doen/wandelen/lichtwandeling"},
+ waarom:"Gent won prijzen met zijn stadsverlichting: monumenten worden na zonsondergang zacht uitgelicht. De officiële lichtwandeling voert langs de mooiste stukken — gratis en op jullie eigen tempo.",
+ tip:"In juli wordt het pas rond 22 u echt donker; perfect als afsluiter na het diner."
+}
+];
+
+/* =====================================================================
+   PURE LOGICA
+===================================================================== */
+const FEESTDAGEN = new Set([17,18,19,20,21,22,23,24,25,26]); // juli 2026
+
+function isFeesten(dag){ return dag.feesten === true; }
+
+function openVensters(item, dagKey){
+  if (item.open === "altijd") return [[0, 1439]];
+  const v = item.open[dagKey];
+  return v || null;
+}
+function isOpenOm(item, dagKey, startMin, duur){
+  const v = openVensters(item, dagKey);
+  if (!v) return false;
+  const einde = startMin + Math.min(duur, 30); // je moet er zinvol kunnen starten
+  const laatst = item.laatsteToegang != null ? item.laatsteToegang : Infinity;
+  return v.some(([a,b]) => startMin >= a && startMin <= Math.min(b - 20, laatst) && einde <= b + 15);
+}
+function afstandKm(a, b){
+  const R = 6371, rad = x => x * Math.PI / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat/2)**2 + Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function loopMin(a, b){
+  if (!a || !b) return 0;
+  return Math.max(2, Math.round(afstandKm(a,b) * 1.3 * 12)); // omweg-factor, ~5 km/u
+}
+function score(item, prefs, vorige, dag){
+  let s = 0;
+  const overlap = item.sfeer.filter(x => prefs.sfeer.includes(x)).length;
+  s += overlap * 4;
+  if (prefs.sfeer.length === 0) s += 2; // neutraal: alles kan
+  if (item.status === "geverifieerd") s += 1.5;
+  const boven = item.budget - prefs.budget;
+  if (boven >= 2) s -= 100;          // ruim boven budget: uitsluiten
+  else if (boven === 1) s -= 6;      // net erboven: alleen als niets anders past
+  if (prefs.weer === "regen"){
+    if (item.binnen === "buiten") s -= 6;
+    if (item.binnen === "binnen") s += 2;
+  }
+  if (item.alleenFeesten && !isFeesten(dag)) s -= 100;
+  if (isFeesten(dag) && item.sfeer.includes("feest")) s += (prefs.sfeer.includes("feest") ? 4 : 1.5);
+  if (vorige) s -= loopMin(vorige, item) / 7;
+  return s;
+}
+const SLOTSJABLONEN = {
+  "hele-dag": [
+    {type:"koffie", label:"Koffie om te beginnen", t:U(10,0)},
+    {type:"hoofd",  label:"Hoogtepunt van de ochtend", t:U(10,50)},
+    {type:"lunch",  label:"Lunch", t:U(12,45)},
+    {type:"middag", label:"Middagactiviteit", t:U(14,0)},
+    {type:"zoet",   label:"Iets zoets tussendoor", t:U(16,0)},
+    {type:"borrel", label:"Aperitief", t:U(17,15)},
+    {type:"diner",  label:"Diner", t:U(18,45)},
+    {type:"avond",  label:"De avond in", t:U(20,45)}
+  ],
+  "ochtend-middag": [
+    {type:"koffie", label:"Koffie om te beginnen", t:U(10,0)},
+    {type:"hoofd",  label:"Hoogtepunt van de ochtend", t:U(10,50)},
+    {type:"lunch",  label:"Lunch", t:U(12,45)},
+    {type:"middag", label:"Middagactiviteit", t:U(14,0)},
+    {type:"zoet",   label:"Zoete afsluiter", t:U(16,0)}
+  ],
+  "middag-avond": [
+    {type:"lunch",  label:"Lunch om te beginnen", t:U(12,45)},
+    {type:"middag", label:"Middagactiviteit", t:U(14,0)},
+    {type:"zoet",   label:"Iets zoets tussendoor", t:U(16,0)},
+    {type:"borrel", label:"Aperitief", t:U(17,15)},
+    {type:"diner",  label:"Diner", t:U(18,45)},
+    {type:"avond",  label:"De avond in", t:U(20,45)}
+  ],
+  "avond": [
+    {type:"borrel", label:"Aperitief", t:U(17,30)},
+    {type:"diner",  label:"Diner", t:U(19,0)},
+    {type:"avond",  label:"De avond in", t:U(21,0)}
+  ]
+};
+function kandidaten(slotType, prefs, dag, tijd, gebruikt, vorige){
+  return DATA
+    .filter(i => i.slots.includes(slotType) && !gebruikt.has(i.id))
+    .filter(i => isOpenOm(i, dag.key, tijd, i.duur))
+    .filter(i => !(i.alleenFeesten && !isFeesten(dag)))
+    .map(i => ({item:i, s:score(i, prefs, vorige, dag)}))
+    .filter(k => k.s > -20)
+    .sort((a,b) => b.s - a.s);
+}
+function bouwPlan(prefs, dag){
+  const sjab = SLOTSJABLONEN[prefs.dagdeel];
+  const gebruikt = new Set();
+  const stops = [];
+  let vorigeItem = null, klok = null;
+  for (const slot of sjab){
+    let start = slot.t;
+    if (klok != null && vorigeItem){
+      // vroegste realistische aankomst na vorige stop
+      const naLoop = klok; // klok bevat al einde vorige stop; loop rekenen we per kandidaat
+      start = Math.max(slot.t, naLoop);
+    }
+    const opties = kandidaten(slot.type, prefs, dag, start, gebruikt, vorigeItem);
+    let gekozen = null, echteStart = start, loop = 0;
+    for (const k of opties){
+      const l = loopMin(vorigeItem, k.item);
+      const st = Math.max(slot.t, (klok != null ? klok + l : slot.t));
+      if (isOpenOm(k.item, dag.key, st, k.item.duur)){ gekozen = k; echteStart = st; loop = l; break; }
+    }
+    if (gekozen){
+      gebruikt.add(gekozen.item.id);
+      stops.push({slot, item:gekozen.item, start:echteStart, loop,
+                  alternatieven: opties.filter(o => o.item.id !== gekozen.item.id).map(o => o.item.id)});
+      klok = echteStart + gekozen.item.duur;
+      vorigeItem = gekozen.item;
+    } else {
+      stops.push({slot, item:null, start, loop:0, alternatieven:[]});
+    }
+  }
+  return stops;
+}
+function herbereken(stops, dag){
+  let klok = null, vorige = null;
+  for (const s of stops){
+    if (!s.item){ s.loop = 0; s.start = s.slot.t; continue; }
+    const l = loopMin(vorige, s.item);
+    s.loop = vorige ? l : 0;
+    s.start = Math.max(s.slot.t, (klok != null ? klok + s.loop : s.slot.t));
+    s.openOk = isOpenOm(s.item, dag.key, s.start, s.item.duur);
+    klok = s.start + s.item.duur;
+    vorige = s.item;
+  }
+  return stops;
+}
+function fmt(min){
+  const m = ((min % 1440) + 1440) % 1440;
+  return String(Math.floor(m/60)).padStart(2,"0") + "." + String(m%60).padStart(2,"0");
+}
+function totaalKosten(stops){
+  let mn = 0, mx = 0;
+  for (const s of stops){ if (s.item){ mn += s.item.prijs[0]; mx += s.item.prijs[1]; } }
+  return [mn*2, mx*2]; // voor twee personen
+}
+/*PURE-END*/
+
+/* =====================================================================
+   TOESTAND & UI
+===================================================================== */
+const stand = {
+  dag: null,
+  prefs: { dagdeel:"hele-dag", sfeer:[], budget:3, weer:"droog" },
+  plan: null,
+  wisselTeller: {},   // slotindex -> hoeveel keer gewisseld
+  ontdekCat: "alles",
+  zoek: ""
+};
+
+const DAGOPTIES = [
+  {key:"vr", label:"vandaag · vr 17 juli", feesten:true},
+  {key:"za", label:"za 18 juli (Feesten)", feesten:true},
+  {key:"zo", label:"zo 19 juli (Feesten)", feesten:true},
+  {key:"ma", label:"ma 20 juli (Feesten)", feesten:true},
+  {key:"di", label:"di 21 juli (Feesten)", feesten:true},
+  {key:"wo", label:"wo 22 juli (Feesten)", feesten:true},
+  {key:"do", label:"do 23 juli (Feesten)", feesten:true},
+  {key:"vr", label:"vr 24 juli (Feesten)", feesten:true},
+  {key:"za", label:"za 25 juli (Feesten)", feesten:true},
+  {key:"zo", label:"zo 26 juli (Feesten)", feesten:true},
+  {key:"za", label:"een latere zaterdag", feesten:false},
+  {key:"zo", label:"een latere zondag", feesten:false},
+  {key:"wo", label:"een latere weekdag", feesten:false}
+];
+const CATEGORIEEN = [
+  ["alles","Alles"],["bezienswaardigheid","Zien"],["museum","Musea"],
+  ["activiteit","Doen"],["plek","Plekken"],["koffie","Koffie"],["lunch","Lunch"],
+  ["diner","Diner"],["bar","Borrel & bar"],["zoet","Zoet"],["evenement","Evenement"]
+];
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mapsLink = i => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(i.naam + " Gent");
+
+function initPrefsUI(){
+  // dag
+  const sel = $("#dagKeuze");
+  DAGOPTIES.forEach((d,i) => {
+    const o = document.createElement("option");
+    o.value = i; o.textContent = d.label;
+    sel.appendChild(o);
+  });
+  sel.value = "1"; // za 18 juli — het aankomende weekend
+  stand.dag = DAGOPTIES[1];
+  sel.addEventListener("change", () => {
+    stand.dag = DAGOPTIES[+sel.value];
+    toonBanner();
+    if (stand.plan) maakPlan();
+  });
+
+  const maakChips = (houder, opties, gekozen, multi, cb) => {
+    houder.innerHTML = "";
+    opties.forEach(([val, label]) => {
+      const b = el("button", "chip", esc(label));
+      b.type = "button";
+      b.dataset.val = val;
+      b.setAttribute("aria-pressed", multi ? String(gekozen.includes(val)) : String(gekozen === val));
+      b.addEventListener("click", () => cb(val, b));
+      houder.appendChild(b);
+    });
+  };
+  maakChips($("#dagdeelChips"),
+    [["hele-dag","Hele dag"],["ochtend-middag","Ochtend & middag"],["middag-avond","Middag & avond"],["avond","Alleen de avond"]],
+    stand.prefs.dagdeel, false,
+    (v) => { stand.prefs.dagdeel = v; refreshEnkel($("#dagdeelChips"), v); });
+  maakChips($("#sfeerChips"),
+    [["cultuur","Cultuur & historie"],["romantisch","Romantisch"],["bourgondisch","Eten & drinken"],["actief","Actief & buiten"],["feest","Feestje"]],
+    stand.prefs.sfeer, true,
+    (v, b) => {
+      const i = stand.prefs.sfeer.indexOf(v);
+      if (i >= 0) stand.prefs.sfeer.splice(i,1); else stand.prefs.sfeer.push(v);
+      b.setAttribute("aria-pressed", String(i < 0));
+    });
+  maakChips($("#budgetChips"),
+    [["1","€ · tot ± € 10"],["2","€€ · tot ± € 25"],["3","€€€ · ruimer"]],
+    String(stand.prefs.budget), false,
+    (v) => { stand.prefs.budget = +v; refreshEnkel($("#budgetChips"), v); });
+  maakChips($("#weerChips"),
+    [["droog","Droog ☀︎"],["regen","Regenachtig ☂︎"]],
+    stand.prefs.weer, false,
+    (v) => { stand.prefs.weer = v; refreshEnkel($("#weerChips"), v); });
+}
+function refreshEnkel(houder, val){
+  houder.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.val === val)));
+}
+function toonBanner(){ $("#feestenBanner").hidden = !isFeesten(stand.dag); }
+
+/* ---------- plan renderen ---------- */
+function maakPlan(){
+  stand.wisselTeller = {};
+  stand.plan = bouwPlan(stand.prefs, stand.dag);
+  herbereken(stand.plan, stand.dag);
+  renderPlan();
+  const uit = $("#planUit");
+  if (uit) uit.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function statusBadge(item){
+  return item.status === "geverifieerd"
+    ? '<span class="badge ok">geverifieerd ' + GECHECKT + '</span>'
+    : '<span class="badge let">kan gewijzigd zijn</span>';
+}
+function openTekst(item, dagKey){
+  const v = openVensters(item, dagKey);
+  if (!v) return "vandaag gesloten";
+  if (item.open === "altijd") return "altijd toegankelijk";
+  return "open " + v.map(([a,b]) => fmt(a) + "–" + fmt(b)).join(" & ") + " u" +
+    (item.laatsteToegang != null ? " · laatste toegang " + fmt(item.laatsteToegang) + " u" : "");
+}
+function prijsTekst(item){
+  const [a,b] = item.prijs;
+  if (a === 0 && b === 0) return "gratis";
+  if (a === b) return "± € " + a + " p.p.";
+  return "± € " + a + "–" + b + " p.p.";
+}
+function renderPlan(){
+  const uit = $("#planUit");
+  uit.innerHTML = "";
+  if (!stand.plan){ return; }
+  const kop = el("h2","sectie","Jullie plan · " + esc(stand.dag.label));
+  uit.appendChild(kop);
+  uit.appendChild(el("p","stil","Tijden zijn richttijden; looptijden zijn schattingen. Tik ↻ voor een alternatief per stop."));
+
+  const lijn = el("div","daglijn");
+  let ietsGevuld = false;
+  stand.plan.forEach((s, idx) => {
+    if (idx > 0 && s.item && s.loop > 0){
+      lijn.appendChild(el("div","loopje","🚶 ± " + s.loop + " min lopen"));
+    }
+    const isAvond = s.slot.type === "avond" || s.slot.type === "borrel" || s.slot.type === "diner";
+    const halte = el("div", "halte" + (isAvond ? " avond" : "") + (s.item ? "" : " leeg-halte"));
+    halte.appendChild(el("div","bol"));
+    const kaart = el("div","stopkaart");
+    if (s.item){
+      ietsGevuld = true;
+      const i = s.item;
+      kaart.appendChild(el("div","tijd",
+        "<b>" + fmt(s.start) + " u</b> · " + esc(s.slot.label) + " · ± " + i.duur + " min " + statusBadge(i)));
+      kaart.appendChild(el("h3", null, esc(i.naam)));
+      kaart.appendChild(el("p","meta", esc(i.buurt) + " · " + esc(prijsTekst(i)) + " · " + esc(openTekst(i, stand.dag.key))));
+      kaart.appendChild(el("p","waarom", esc(i.waarom)));
+      const nootjes = [];
+      if (i.noot) nootjes.push(i.noot);
+      if (i.deelsGeverifieerd) nootjes.push(i.deelsGeverifieerd);
+      if (s.openOk === false) nootjes.push("Let op: op dit tijdstip mogelijk niet (meer) open — wissel of schuif het plan.");
+      if (nootjes.length) kaart.appendChild(el("p","noot","⚠ " + esc(nootjes.join(" "))));
+      const acties = el("div","stopacties");
+      const wissel = el("button","knopje groen","↻ Wissel");
+      wissel.type = "button";
+      wissel.setAttribute("aria-label","Wissel " + i.naam + " voor een alternatief");
+      wissel.addEventListener("click", () => wisselStop(idx));
+      acties.appendChild(wissel);
+      const weg = el("button","knopje","× Verwijder");
+      weg.type = "button";
+      weg.setAttribute("aria-label","Verwijder " + i.naam + " uit het plan");
+      weg.addEventListener("click", () => { s.item = null; herbereken(stand.plan, stand.dag); renderPlan(); });
+      acties.appendChild(weg);
+      const kaartLink = el("a","knopje","Kaart");
+      kaartLink.href = mapsLink(i); kaartLink.target = "_blank"; kaartLink.rel = "noopener";
+      acties.appendChild(kaartLink);
+      const bron = el("a","knopje","Bron: " + esc(i.bron.naam));
+      bron.href = i.bron.url; bron.target = "_blank"; bron.rel = "noopener";
+      acties.appendChild(bron);
+      kaart.appendChild(acties);
+    } else {
+      kaart.appendChild(el("div","tijd","<b>" + fmt(s.slot.t) + " u</b> · " + esc(s.slot.label)));
+      kaart.appendChild(el("p","waarom","Geen passende optie gevonden met deze filters (dag, budget of weer). Kies ruimer, of voeg zelf iets toe via <b>Ontdek</b>."));
+      const knop = el("button","knopje groen","Open Ontdek");
+      knop.type = "button";
+      knop.addEventListener("click", () => toonTab("ontdek"));
+      kaart.appendChild(knop);
+    }
+    halte.appendChild(kaart);
+    lijn.appendChild(halte);
+  });
+  uit.appendChild(lijn);
+
+  if (ietsGevuld){
+    const [mn,mx] = totaalKosten(stand.plan);
+    const laatste = [...stand.plan].reverse().find(s => s.item);
+    const einde = laatste ? fmt(laatste.start + laatste.item.duur) : "—";
+    const sam = el("div","plan-samenvatting",
+      "Geschat budget voor twee: <b>€ " + mn + " – € " + mx + "</b> · klaar rond <b>" + einde + " u</b>." +
+      (isFeesten(stand.dag) ? " Tijdens de Gentse Feesten kan alles later doorlopen — de Vlasmarkt danst tot de vroege uurtjes." : ""));
+    const kop = el("button","knopje kopieer","Kopieer plan als tekst");
+    kop.type = "button";
+    kop.addEventListener("click", () => kopieerPlan(kop));
+    sam.appendChild(kop);
+    uit.appendChild(sam);
+  }
+}
+function wisselStop(idx){
+  const s = stand.plan[idx];
+  if (!s.item && !s.alternatieven.length) return;
+  const inGebruik = new Set(stand.plan.filter(x => x.item).map(x => x.item.id));
+  const vorige = stand.plan.slice(0, idx).reverse().find(x => x.item);
+  const opties = kandidaten(s.slot.type, stand.prefs, stand.dag, s.slot.t, new Set([...inGebruik]), vorige ? vorige.item : null);
+  if (!opties.length){ return; }
+  const n = (stand.wisselTeller[idx] || 0) + 1;
+  stand.wisselTeller[idx] = n;
+  const keuze = opties[n % opties.length];
+  s.item = keuze.item;
+  herbereken(stand.plan, stand.dag);
+  renderPlan();
+}
+function kopieerPlan(knop){
+  const regels = ["Ons plan voor Gent — " + stand.dag.label, ""];
+  stand.plan.forEach(s => {
+    if (!s.item) return;
+    if (s.loop > 0) regels.push("   🚶 ± " + s.loop + " min lopen");
+    regels.push(fmt(s.start) + " u  " + s.item.naam + " (" + prijsTekst(s.item) + ") — " + s.item.buurt);
+  });
+  const [mn,mx] = totaalKosten(stand.plan);
+  regels.push("", "Geschat budget voor twee: € " + mn + " – € " + mx,
+              "Gemaakt met ’t Plannerke · prijzen en tijden onder voorbehoud");
+  const tekst = regels.join("\n");
+  const klaar = () => { knop.textContent = "Gekopieerd ✓"; setTimeout(() => knop.textContent = "Kopieer plan als tekst", 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(tekst).then(klaar).catch(() => fallbackKopie(tekst, klaar));
+  } else fallbackKopie(tekst, klaar);
+}
+function fallbackKopie(tekst, klaar){
+  const t = document.createElement("textarea");
+  t.value = tekst; t.style.position = "fixed"; t.style.opacity = "0";
+  document.body.appendChild(t); t.select();
+  try { document.execCommand("copy"); klaar(); } catch(e){ alert(tekst); }
+  document.body.removeChild(t);
+}
+
+/* ---------- ontdek ---------- */
+function initOntdek(){
+  const houder = $("#catChips");
+  CATEGORIEEN.forEach(([val,label]) => {
+    const b = el("button","chip",esc(label));
+    b.type = "button"; b.dataset.val = val;
+    b.setAttribute("aria-pressed", String(val === stand.ontdekCat));
+    b.addEventListener("click", () => {
+      stand.ontdekCat = val;
+      refreshEnkel(houder, val);
+      renderOntdek();
+    });
+    houder.appendChild(b);
+  });
+  $("#zoek").addEventListener("input", e => { stand.zoek = e.target.value.trim().toLowerCase(); renderOntdek(); });
+  renderOntdek();
+}
+function renderOntdek(){
+  const lijst = $("#ontdekLijst");
+  lijst.innerHTML = "";
+  let items = DATA.filter(i => !(i.alleenFeesten && !isFeesten(stand.dag)));
+  if (stand.ontdekCat !== "alles") items = items.filter(i => i.cat === stand.ontdekCat);
+  if (stand.zoek){
+    items = items.filter(i =>
+      (i.naam + " " + i.buurt + " " + i.waarom + " " + i.sfeer.join(" ")).toLowerCase().includes(stand.zoek));
+  }
+  items = items.map(i => ({i, s: score(i, stand.prefs, null, stand.dag)})).sort((a,b) => b.s - a.s);
+  $("#resultaatInfo").textContent = items.length
+    ? items.length + " plekken, gesorteerd op wat het best bij jullie voorkeuren past."
+    : "Niets gevonden. Probeer een andere zoekterm of categorie.";
+  items.forEach(({i}) => {
+    const t = el("article","tegel");
+    t.appendChild(el("h3", null, esc(i.naam) + " " + statusBadge(i)));
+    t.appendChild(el("p","meta", esc(i.buurt) + " · " + esc(prijsTekst(i)) + " · ± " + i.duur + " min · " + esc(openTekst(i, stand.dag.key))));
+    t.appendChild(el("p","waarom", esc(i.waarom)));
+    if (i.noot || i.tip || i.deelsGeverifieerd){
+      const extra = [i.noot, i.deelsGeverifieerd, i.tip ? "Tip: " + i.tip : null].filter(Boolean).join(" ");
+      t.appendChild(el("p","noot", esc(extra)));
+    }
+    const acties = el("div","stopacties");
+    const voeg = el("button","knopje groen","+ Zet in ons plan");
+    voeg.type = "button";
+    voeg.addEventListener("click", () => zetInPlan(i, voeg));
+    acties.appendChild(voeg);
+    const kaartLink = el("a","knopje","Kaart");
+    kaartLink.href = mapsLink(i); kaartLink.target = "_blank"; kaartLink.rel = "noopener";
+    acties.appendChild(kaartLink);
+    const bron = el("a","knopje","Bron: " + esc(i.bron.naam));
+    bron.href = i.bron.url; bron.target = "_blank"; bron.rel = "noopener";
+    acties.appendChild(bron);
+    t.appendChild(acties);
+    lijst.appendChild(t);
+  });
+}
+function zetInPlan(item, knop){
+  if (!stand.plan){
+    stand.plan = bouwPlan(stand.prefs, stand.dag);
+  }
+  // vind het best passende slot: eerst leeg slot van passend type, anders vervang
+  let doel = stand.plan.find(s => !s.item && item.slots.includes(s.slot.type));
+  if (!doel) doel = stand.plan.find(s => item.slots.includes(s.slot.type));
+  if (!doel){
+    // voeg toe als extra stop aan het einde
+    stand.plan.push({slot:{type:item.slots[0], label:"Extra stop", t: (stand.plan.length ? stand.plan[stand.plan.length-1].slot.t + 60 : U(14))}, item, start:0, loop:0, alternatieven:[]});
+  } else {
+    doel.item = item;
+  }
+  herbereken(stand.plan, stand.dag);
+  renderPlan();
+  knop.textContent = "Staat in het plan ✓";
+  setTimeout(() => { knop.textContent = "+ Zet in ons plan"; }, 1800);
+}
+
+/* ---------- tabs ---------- */
+function toonTab(naam){
+  document.querySelectorAll(".paneel").forEach(p => { p.hidden = true; p.classList.remove("actief"); });
+  const p = $("#tab-" + naam);
+  p.hidden = false; p.classList.add("actief");
+  document.querySelectorAll("nav.tabs button").forEach(b =>
+    b.setAttribute("aria-selected", String(b.dataset.tab === naam)));
+  window.scrollTo({top:0});
+  if (naam === "ontdek") renderOntdek();
+}
+document.querySelectorAll("nav.tabs button").forEach(b =>
+  b.addEventListener("click", () => toonTab(b.dataset.tab)));
+
+/* ---------- start ---------- */
+initPrefsUI();
+initOntdek();
+toonBanner();
+$("#maakPlan").addEventListener("click", maakPlan);
+
+/* ---------- PWA: service worker (alleen via http/https; file:// werkt gewoon zonder) ---------- */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {/* geen SW? De app blijft gewoon werken. */});
+  });
+}
+</script>
+</body>
+</html>

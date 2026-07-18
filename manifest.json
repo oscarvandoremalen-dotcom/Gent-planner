@@ -1,0 +1,17 @@
+{
+  "name": "’t Plannerke — een dag in Gent",
+  "short_name": "’t Plannerke",
+  "description": "Plan zonder keuzestress een leuke dag of avond in Gent voor twee: gefilterde tips, realistische looproutes en een dagplan op maat.",
+  "lang": "nl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDEEE9",
+  "theme_color": "#0E6E66",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
